@@ -22,6 +22,8 @@ Well, it is true that the shiny new toy is always better than the old one (or is
 
 == Context
 
+; TODO: add some sort of diagram
+
 - A streaming platform written in Scala (Pekko), on Kubernetes.
 - Writer jobs read messages from Kafka and stored metadata in Cassandra:
   campaigns, orders, signal definitions and processing configuration.
@@ -38,11 +40,17 @@ First of all, our data was relational, which begs the question on why we were us
 
 Secondly, we had to share our Cassandra cluster with other team that did not have the same rigorous engineering practice to put it politely.
 
+; TODO: elaborate on the point above. See what's written in the repo's readme. This point was referenced on the epic for the migration.
+
 Thirdly, when we started the migration, around 2024, it was unclear if Cassandra would be updated from JDK 17 to JDK 21.
+
+; TODO: elaborate on the point above. This was an issue at the time as we tried to migrate all of our services to the latest JDK at the time. I believe that by the time we started the issue was gone. The fear of maybe not being able to migrate to newer JDK because of Cassandra was still present though.
 
 Fourthly, our write rate to our database was low. Another feature of Cassandra we were not taking advantage of.
 
 Lastly, Switching to Postgres would give us more control on how the database is deployed and how the data is stored.
+
+; TODO: elaborate on why moving to Postgres would give us more control. I'm not sure how to articulate this idea. The point I want to make is that by migrating, we would gain more control on how the data is stored and would not rely on technical debt from the cassandra era.
 
 == The Approach we picked
 
@@ -58,6 +66,8 @@ The migration went something like this:
 Regarding the existing data in Cassandra, we developed a notebook on Apache Zeppelin using Spark to read from Cassandra and write to Postgres. For this method to work, we needed to stop writing to Cassandra while moving the data. Since our services spanned across multiple environments and regions, we created one notebook for each.
 
 == Timelime
+
+Even though the timeline looks huge. Implementation wise, this migration took no time at all considering the vast amount of services to migrate. We spent more time waiting for the infrastructure team to give us a database than actually writing code and deploy our services.
 
 [cols="1,1"]
 |===
