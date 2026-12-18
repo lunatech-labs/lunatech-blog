@@ -1,6 +1,6 @@
 ---
 title: "What twelve teams built in one day in Rotterdam"
-author: "Lunatech"
+author: "lunatech-labs"
 description: "Recap of Lunatech's winter hackathon in Rotterdam: twelve mixed teams, one day, and a person checking every AI result."
 tags:
 - "hackathon"
