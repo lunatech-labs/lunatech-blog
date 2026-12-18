@@ -1,17 +1,17 @@
 {#let author=cardPost.data.get('author')}
 <a class="card" href="{cardPost.url}">
   <div class="card__cover">
-    <img src="{cardPost.url}background.png" alt="" onerror="this.onerror=null;this.src='/images/default-cover.png';">
+    <img src="{cardPost.url}background.png" alt="" width="640" height="360" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/images/default-cover.png';">
   </div>
   <div class="card__infos">
     <div class="author">
       {#if author && !author.contains(' ')}
-        <img class="author__avatar" src="https://github.com/{author}.png" onerror="this.onerror=null;this.src='/images/elty.jpg'" alt="">
+        <img class="author__avatar" width="24" height="24" loading="lazy" src="https://github.com/{author}.png" onerror="this.onerror=null;this.src='/images/elty.jpg'" alt="">
       {#else}
-        <img class="author__avatar" src="/images/elty.jpg" alt="">
+        <img class="author__avatar" width="24" height="24" loading="lazy" src="/images/elty.jpg" alt="">
       {/if}
       <p class="author__text">{cdi:authors.displayName(author) ?: 'Elty'}</p>
-      <span></span>
+      <span aria-hidden="true">·</span>
       <p class="author__date">{cardPost.date.format('dd MMM yyyy')}</p>
     </div>
     <p class="card__title">{cardPost.title}</p>

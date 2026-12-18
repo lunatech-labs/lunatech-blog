@@ -12,22 +12,23 @@ link: /:collection/:year-:month-:day-:name
   <div class="wrapper">
     <div class="grid">
       <section class="post__content">
+        <p class="post__eyebrow"><span>Lunatech</span> · Engineering blog</p>
         <h1 class="post__title">{page.title}</h1>
         <hr class="post__line">
         <div class="author">
           <div class="flexbox">
             {#if author && !author.contains(' ')}
-              <img class="author__avatar author__avatar-lg" src="https://github.com/{author}.png" onerror="this.onerror=null;this.src='/images/elty.jpg'" alt="">
+              <img class="author__avatar author__avatar-lg" width="40" height="40" src="https://github.com/{author}.png" onerror="this.onerror=null;this.src='/images/elty.jpg'" alt="">
               <a class="author__text" href="https://github.com/{author}">{cdi:authors.displayName(author)}</a>
             {#else}
-              <img class="author__avatar author__avatar-lg" src="/images/elty.jpg" alt="">
+              <img class="author__avatar author__avatar-lg" width="40" height="40" src="/images/elty.jpg" alt="">
               <span class="author__text">{cdi:authors.displayName(author) ?: 'Elty'}</span>
             {/if}
           </div>
           <div class="flexbox">
-            <span></span>
+            <span aria-hidden="true">·</span>
             <p class="author__date">{page.date.format('dd MMM yyyy')}</p>
-            <span></span>
+            <span aria-hidden="true">·</span>
             <div class="author__time">
               <p id="progress-time">{page.readTime}</p>
               <p>&nbsp;min read</p>
@@ -40,7 +41,7 @@ link: /:collection/:year-:month-:day-:name
           {/for}
         </div>
         <div class="post__cover">
-          <img src="{page.url}background.png" alt="" onerror="this.onerror=null;this.src='/images/default-cover.png';">
+          <img src="{page.url}background.png" alt="" width="1200" height="600" fetchpriority="high" onerror="this.onerror=null;this.src='/images/default-cover.png';">
         </div>
         <article id="progress-measure">{#insert /}</article>
       </section>
@@ -48,5 +49,5 @@ link: /:collection/:year-:month-:day-:name
   </div>
 </div>
 
-<span class="scroll-up material-symbols-outlined">expand_less</span>
+<button class="scroll-up" type="button" aria-label="Back to top">↑</button>
 {/let}
