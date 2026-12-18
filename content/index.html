@@ -12,8 +12,13 @@ paginate:
 {#if page.paginator.currentIndex == 1}
 <section class="p80-0 bg-gray">
   <div class="wrapper-lg">
-    <h2>Latest articles</h2>
-    <p class="subtitle">The newest editions</p>
+    <div class="sec-head">
+      <p class="sec-num">01</p>
+      <div>
+        <p class="subtitle">The newest editions</p>
+        <h2>Latest <em>articles</em></h2>
+      </div>
+    </div>
     <div class="grid">
       <div class="featured">
         {#include partials/post-card cardPost=posts.get(0) /}
@@ -30,14 +35,29 @@ paginate:
 
 <section class="p80-0">
   <div class="wrapper-lg">
-    <h2>The Collection</h2>
-    <p class="subtitle">Browse the categories</p>
+    <div class="sec-head">
+      <p class="sec-num">02</p>
+      <div>
+        <p class="subtitle">Browse the categories</p>
+        <h2>The <em>collection</em></h2>
+      </div>
+    </div>
     <div class="tag-slider">
-      <a class="tag" href="/tags/java">java</a>
-      <a class="tag" href="/tags/event">event</a>
-      <a class="tag" href="/tags/playframework">playframework</a>
-      <a class="tag" href="/tags/scala">scala</a>
-      <a class="tag" href="/tags/opinion">opinion</a>
+      <a class="tag" href="/tags/ai">AI</a>
+      <a class="tag" href="/tags/legacy-modernization">Legacy modernisation</a>
+      <a class="tag" href="/tags/agentic-coding">Agentic coding</a>
+      <a class="tag" href="/tags/case-study">Case studies</a>
+      <a class="tag" href="/tags/java">Java</a>
+      <a class="tag" href="/tags/scala">Scala</a>
+      <a class="tag" href="/tags/kotlin">Kotlin</a>
+      <a class="tag" href="/tags/rust">Rust</a>
+      <a class="tag" href="/tags/quarkus">Quarkus</a>
+      <a class="tag" href="/tags/jvm">JVM</a>
+      <a class="tag" href="/tags/open-source">Open source</a>
+      <a class="tag" href="/tags/methodology">Methodology</a>
+      <a class="tag" href="/tags/playframework">Play Framework</a>
+      <a class="tag" href="/tags/event">Events</a>
+      <a class="tag" href="/tags/opinion">Opinion</a>
     </div>
     <div class="card-list">
       {#for post in posts}
@@ -47,8 +67,8 @@ paginate:
       {/for}
     </div>
     <nav class="pagination">
-      {#if page.paginator.previous}<a href="{page.paginator.previous}">&laquo; Newer</a>{/if}
-      {#if page.paginator.next}<a href="{page.paginator.next}">Older &raquo;</a>{/if}
+      {#if page.paginator.previous}<a href="{page.paginator.previous}">← Newer</a>{/if}
+      {#if page.paginator.next}<a href="{page.paginator.next}">Older →</a>{/if}
     </nav>
   </div>
 </section>

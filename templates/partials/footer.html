@@ -1,20 +1,33 @@
 <footer class="footer">
-  <div class="footer__part">
-    <a class="logo-letter" href="/"><img src="/images/logo-lunatech-letter.svg" alt="Lunatech"></a>
-    <div class="social">
-      <a class="social__link" href="https://www.linkedin.com/company/lunatech-research"><img src="/images/linkedin.svg" alt="LinkedIn"></a>
-      <a class="social__link" href="https://twitter.com/lunatechlabs"><img src="/images/twitter.svg" alt="Twitter"></a>
-      <a class="social__link" href="https://github.com/lunatech-labs"><img src="/images/github.svg" alt="GitHub"></a>
-      <a class="social__link" href="https://www.instagram.com/lunatech_nl"><img src="/images/instagram.svg" alt="Instagram"></a>
+  <div class="footer__grid">
+    <div>
+      <a class="footer__brand" href="/"><img src="/images/lunatech-logo.png" width="36" height="36" alt=""><span>Lunatech</span></a>
+      <p class="footer__tag">Independent IT consultancy since 1993. Engineering excellence, accelerated by AI.</p>
+    </div>
+    <div class="footer__cols">
+      <div class="footer__col">
+        <p class="footer__col-h">Blog</p>
+        <a href="/">Articles</a>
+        <a href="/tags/java">Java</a>
+        <a href="/tags/scala">Scala</a>
+        <a href="/feed/">RSS feed</a>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-h">Lunatech</p>
+        <a href="https://lunatech.com/">lunatech.com ↗</a>
+        <a href="https://recruitment.lunatech.com/">Careers ↗</a>
+        <a href="https://github.com/lunatech-labs">GitHub ↗</a>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-h">Follow</p>
+        <a href="https://www.linkedin.com/company/lunatech-research">LinkedIn ↗</a>
+        <a href="https://twitter.com/lunatechlabs">X / Twitter ↗</a>
+        <a href="https://www.instagram.com/lunatech_nl">Instagram ↗</a>
+      </div>
     </div>
   </div>
-  <div class="footer__part">
-    <p>&copy; <script>document.write(new Date().getFullYear())</script> Lunatech. All rights reserved.</p>
-    <div class="flexbox">
-      <div class="stats">
-        <p class="stats__text">{site.collections.posts.size}<span>posts</span></p>
-      </div>
-      <a class="logo-visual" href="/"><img src="/images/logo-lunatech-visual.svg" alt="Lunatech"></a>
-    </div>
+  <div class="footer__end">
+    <p>&copy; <script>document.write(new Date().getFullYear())</script> Lunatech · All rights reserved · <span class="stats__text">{site.collections.posts.size} posts</span></p>
+    <p>Rotterdam · Chessy · La Rochelle</p>
   </div>
 </footer>
