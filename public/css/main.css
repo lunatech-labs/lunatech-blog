@@ -308,8 +308,18 @@ h2 { font-size: clamp(28px, 3.3vw, 44px); line-height: 1.08; }
   display: flex; align-items: center; flex-wrap: wrap; gap: 4px 0; margin-bottom: 8px;
   font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute);
 }
-.author__avatar { width: 24px; height: 24px; margin-right: 10px; object-fit: cover; background: var(--paper-pale); border-radius: 0; }
-.author__avatar-lg { width: 40px; height: 40px; margin-right: 14px; }
+.avatars { display: inline-flex; align-items: center; margin-right: 10px; flex-shrink: 0; }
+.avatars > * + * { margin-left: -8px; }
+.author__avatar {
+  display: block; width: 24px; height: 24px; object-fit: cover; border-radius: 50%;
+  background: var(--paper-pale); border: 2px solid var(--paper); box-sizing: content-box;
+}
+.bg-gray .author__avatar { border-color: var(--paper-pale); }
+.author__avatar-lg { width: 40px; height: 40px; }
+.post .avatars { margin-right: 14px; }
+.post .avatars > * + * { margin-left: -12px; }
+.avatars a { display: block; border-radius: 50%; }
+.avatars a:hover { position: relative; z-index: 1; }
 .author__text { color: var(--ink); text-decoration: none; }
 a.author__text:hover { color: var(--burgundy); }
 .author__date, .author__time { display: flex; align-items: center; color: var(--mute); font-variant-numeric: tabular-nums; }

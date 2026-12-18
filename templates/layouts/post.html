@@ -17,13 +17,20 @@ link: /:collection/:year-:month-:day-:name
         <hr class="post__line">
         <div class="author">
           <div class="flexbox">
-            {#if author && !author.contains(' ')}
-              <img class="author__avatar author__avatar-lg" width="40" height="40" src="https://github.com/{author}.png" onerror="this.onerror=null;this.src='/images/elty.jpg'" alt="">
-              <a class="author__text" href="https://github.com/{author}">{cdi:authors.displayName(author)}</a>
-            {#else}
+            {#let hs=cdi:authors.handles(author)}
+            <span class="avatars">
+              {#for h in hs}
+              <a href="https://github.com/{h}"><img class="author__avatar author__avatar-lg" width="40" height="40" src="https://github.com/{h}.png?size=80" onerror="this.onerror=null;this.src='/images/elty.jpg'" alt="{h}"></a>
+              {#else}
               <img class="author__avatar author__avatar-lg" width="40" height="40" src="/images/elty.jpg" alt="">
+              {/for}
+            </span>
+            {#if hs.size == 1}
+              <a class="author__text" href="https://github.com/{hs.get(0)}">{cdi:authors.displayName(author)}</a>
+            {#else}
               <span class="author__text">{cdi:authors.displayName(author) ?: 'Elty'}</span>
             {/if}
+            {/let}
           </div>
           <div class="flexbox">
             <span aria-hidden="true">·</span>
