@@ -1,0 +1,314 @@
+---
+title: "What twelve teams built in one day in Rotterdam"
+author: "Lunatech"
+description: "Recap of Lunatech's winter hackathon in Rotterdam: twelve mixed teams, one day, and a person checking every AI result."
+tags:
+- "hackathon"
+- "ai"
+- "claude"
+- "legacy-modernisation"
+- "culture"
+- "en"
+---
+:lang: en
+
+// Styles for this post only: the closing call-to-action card.
+++++
+<style>
+  article .sidebarblock.cta { background: #16181b; color: #f2f2f3; border: 0; border-radius: 16px; padding: 32px 36px; margin-top: 48px; }
+  article .sidebarblock.cta p { margin: 0 0 10px; color: #b9bcc2; }
+  article .sidebarblock.cta p strong { display: block; color: #fff; font-size: 1.5rem; line-height: 1.25; }
+  article .sidebarblock.cta a { color: #fff; border-bottom: 2px solid #c8081e; text-decoration: none; }
+</style>
+++++
+
+[.lead]
+On Friday 11 December, 47 of us from Rotterdam, Chessy and La Rochelle spent the day in the Rotterdam office building software in twelve teams. The organisers drew the teams at random to mix offices and jobs, so developers sat next to colleagues from sales, design and the back office, many of whom they had only met on video calls. One team, Candy Cane Cache, worked from France and presented by video. The Christmas party started when the last demo ended.
+
+The day ran from 09:00 to a code freeze at 16:20, followed by six minutes per team on the big screen: four minutes of demo and two of questions. Three jokers, Willem Jan Glerum, Laurie Coquillat and Rajendra Maniyal, moved between tables and helped whichever team convinced them its project deserved the time. Stroopwafels were an accepted argument.
+
+The guide had three ground rules. Use AI tools freely, through company accounts, and have a person check every result before it is shown. Use fictional or public data only. Show something that runs, even if it is small. By 16:30, eleven teams had working software on screen and the twelfth had delivered a full consulting audit.
+
+[cols="5,11",options="header"]
+|===
+| Project | In one line
+| Jargon Decoder | Explains a client's jargon right on the page
+| Onboarding, Game Boy | A game that teaches new joiners their first week
+| Meeting Cost Ticker | Shows what a meeting costs, live
+| Turing Party | A party game: spot the AI
+| Skills Finder | Finds the right consultants for a project
+| AI audit | Tells a small business where AI pays off
+| The Ship Log | A weekly "what shipped" newsletter for non-developers
+| Vaadin to React | Moves an old app to modern technology, safely
+| Bias Bakery | A game that explains AI bias
+| Spring Project Catalog | One app to run a hackathon
+| Spring Claims Pipeline | Sorts insurance claims automatically
+| Code Graveyard | Shows which code nobody touches any more
+|===
+
+== The twelve projects
+
+=== 1. Jargon Decoder, by Cheese Fondue Runtime
+
+*Assignment.* Help consultants understand a new client's jargon.
+
+*Challenge.* Confluence and Jira are React apps, and tools that insert new elements into a page, as Google Translate does, break them.
+
+*Solution.* A Chrome extension that underlines known terms on any page and explains them on hover, in English, French or Dutch. It draws the underlines with the browser's CSS Custom Highlight API, so the page itself is never changed, and a glossary for a new industry can be imported from a file.
+
+*Outcome.* Version 0.3.0 running in Chrome by 15:15, with 32 terms across 7 domains, in 3 languages.
+
+++++
+<figure class="lt-gallery" style="margin:28px 0;width:100%;max-width:none;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:8px;"><a class="image" href="jargon-decoder.jpg" style="flex:1.778 1 0;aspect-ratio:1.778;min-width:0"><img src="jargon-decoder.jpg" alt="Illustration of glossary terms" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:6px"></a><a class="image" href="photo-jargon-decoder-demo.jpg" style="flex:0.75 1 0;aspect-ratio:0.75;min-width:0"><img src="photo-jargon-decoder-demo.jpg" alt="Illustration of glossary terms" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:6px"></a><a class="image" href="photo-jargon-decoder-team.jpg" style="flex:0.75 1 0;aspect-ratio:0.75;min-width:0"><img src="photo-jargon-decoder-team.jpg" alt="Illustration of glossary terms" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:6px"></a></div>
+<figcaption style="font-size:14px;color:#6b6f76;text-align:center">Jargon Decoder: terms from its first glossary, the demo, and the team at work.</figcaption>
+</figure>
+++++
+
+=== 2. Onboarding, Game Boy Color edition, by Sprinkle Hackers
+
+*Assignment.* Teach new joiners their first week at Lunatech, as a game.
+
+*Challenge.* A Game Boy Color screen is 160 by 144 pixels, with about 20 characters per line, and every quiz answer about an internal process had to be right.
+
+*Solution.* A real Game Boy Color game: choose your office and language, collect your laptop and badge, set it up safely, spot a phishing mail and meet the client on Friday, with a quiz each evening based on our welcome training. It is built with GB Studio, the pixel art is generated by code within the console's colour limits, and any answer that depends on an internal process is marked for its owner to check.
+
+*Outcome.* A 512 KB ROM that runs in any emulator: 5 in-game days, 15 to 20 minutes per run, in English and French. Every evening, the game asks whether you have booked your hours.
+
+++++
+<figure class="lt-gallery" style="margin:28px 0;width:100%;max-width:none;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:8px;"><a class="image" href="onboarding-game-boy.jpg" style="flex:1.0 1 0;aspect-ratio:1.0;min-width:0"><img src="onboarding-game-boy.jpg" alt="Game Boy screens of the onboarding game and the team presenting it" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:6px"></a><a class="video" href="video-gameboy.mp4" style="flex:1.0 1 0;aspect-ratio:1.0;min-width:0" aria-label="Play the video full size"><video src="video-gameboy.mp4" poster="video-gameboy-poster.jpg" muted loop playsinline preload="none" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:6px"></video></a><a class="image" href="photo-game-boy-demo.jpg" style="flex:0.75 1 0;aspect-ratio:0.75;min-width:0"><img src="photo-game-boy-demo.jpg" alt="Game Boy screens of the onboarding game and the team presenting it" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:6px"></a></div>
+<figcaption style="font-size:14px;color:#6b6f76;text-align:center">Your first week, in 160 by 144 pixels: the screens, a 10-second demo, and the game on the big screen.</figcaption>
+</figure>
+++++
+
+=== 3. Meeting Cost Ticker, by Santa.exe
+
+*Assignment.* Show what a meeting costs while it runs.
+
+*Challenge.* Doing it without collecting names or salaries, and keeping the figure right while people join and leave.
+
+*Solution.* A counter that runs on its own or inside Google Meet. People are counted by role at fictional rates, and the Meet add-on drops display names as soon as it has read the participant list. There is no backend: the cost is computed from timestamps rather than a running timer, so it cannot drift. Costs are compared to things, never to people, such as carrots for all nine reindeer, all winter long.
+
+*Outcome.* A live web app and a Meet add-on, with 5 role bands, 2 settings stored in the browser and no names kept.
+
+++++
+<figure class="lt-gallery" style="margin:28px 0;width:100%;max-width:none;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:8px;"><a class="image" href="meeting-cost-ticker.jpg" style="flex:1.6 1 0;aspect-ratio:1.6;min-width:0"><img src="meeting-cost-ticker.jpg" alt="The live ticker at 85.34 euros and the presenters next to the 18.15 euro summary" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:6px"></a><a class="video" href="video-ticker.mp4" style="flex:1.0 1 0;aspect-ratio:1.0;min-width:0" aria-label="Play the video full size"><video src="video-ticker.mp4" poster="video-ticker-poster.jpg" muted loop playsinline preload="none" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:6px"></video></a><a class="image" href="photo-meeting-cost-summary.jpg" style="flex:0.75 1 0;aspect-ratio:0.75;min-width:0"><img src="photo-meeting-cost-summary.jpg" alt="The live ticker at 85.34 euros and the presenters next to the 18.15 euro summary" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:6px"></a></div>
+<figcaption style="font-size:14px;color:#6b6f76;text-align:center">The ticker and a 10-second demo: eight people for 8 minutes 45 is about a pizza party. The live demo itself cost €18.15.</figcaption>
+</figure>
+++++
+
+=== 4. Turing Party, by Doughnut Overflow
+
+*Assignment.* Make a party game in which the room has to spot the AI.
+
+*Challenge.* An AI that answers the prompt directly is too polished to fool anyone, and a room full of phones has to stay in step with one big screen.
+
+*Solution.* Players join by scanning a QR code, with no app or account. A few of them write a funny answer, Claude writes one too, and everyone votes for the AI's. Claude reads the human answers first and copies their length, tone and typos. The game runs on one laptop and sends the full game state to every screen after each change, and a shared contract let three people build the screens, the server and the AI in parallel.
+
+*Outcome.* A game ready for the Christmas party that followed, with 61 tests, 26 recorded decisions and 68 prompts in 6 decks.
+
+++++
+<figure class="lt-gallery" style="margin:28px 0;width:100%;max-width:none;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:8px;"><a class="image" href="turing-party-vote.jpg" style="flex:1.778 1 0;aspect-ratio:1.778;min-width:0"><img src="turing-party-vote.jpg" alt="Turing Party vote screen with three answers" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:6px"></a><a class="image" href="photo-turing-party-team.jpg" style="flex:0.75 1 0;aspect-ratio:0.75;min-width:0"><img src="photo-turing-party-team.jpg" alt="Turing Party vote screen with three answers" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:6px"></a></div>
+<div style="display:flex;gap:8px;max-width:560px;margin:0 auto;width:100%;"><a class="video" href="video-turing.mp4" style="flex:1.778 1 0;aspect-ratio:1.778;min-width:0" aria-label="Play the video full size"><video src="video-turing.mp4" poster="video-turing-poster.jpg" muted loop playsinline preload="none" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:6px"></video></a></div>
+<figcaption style="font-size:14px;color:#6b6f76;text-align:center">Which one did the AI write? The team at work, and a video tour of the game.</figcaption>
+</figure>
+++++
+
+=== 5. Skills Finder, by Mistletoe Merge Conflict
+
+*Assignment.* Find the right consultants for a project from a request in plain English.
+
+*Challenge.* Letting AI read the request without letting it decide who gets staffed, or showing it anyone's CV.
+
+*Solution.* You type "2 backend developers who know Kafka and speak German, for all of January 2027" and get a ranked list, with the reason behind every point of each score. Experience on a real project counts for more than a line on a CV. Claude only turns the request into search filters, through a single tool call; the ranking itself is a plain Kotlin function. If Claude is slow or unavailable, a rule-based parser takes over and the page looks the same.
+
+*Outcome.* A working app on 40 fictional CVs, with 6 pages, including availability week by week and a CV tailored to the request.
+
+++++
+<figure class="lt-gallery" style="margin:28px 0;width:100%;max-width:none;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:8px;"><a class="image" href="skills-finder.jpg" style="flex:1.44 1 0;aspect-ratio:1.44;min-width:0"><img src="skills-finder.jpg" alt="Skills Finder search page design and the demo with a score broken down line by line" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:6px"></a><a class="image" href="photo-skills-finder-demo.jpg" style="flex:0.75 1 0;aspect-ratio:0.75;min-width:0"><img src="photo-skills-finder-demo.jpg" alt="Skills Finder search page design and the demo with a score broken down line by line" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:6px"></a></div>
+<figcaption style="font-size:14px;color:#6b6f76;text-align:center">The team&#x27;s design for the search page, and the demo: every score explained, line by line.</figcaption>
+</figure>
+++++
+
+=== 6. AI audit, by Refactoring Reindeer
+
+*Assignment.* Tell the owner of a small school-meals company where software or AI would pay off. An AI agent played the owner.
+
+*Challenge.* Giving a small business advice it can trust: real costs, no invented figures, and nothing that conflicts with GDPR or the EU AI Act.
+
+*Solution.* The team ran the audit as Lunatech consultants would, without writing application code. Claude Code did the legwork through two custom skills and a compliance subagent that reviewed every idea against GDPR, the EU AI Act and NIS2. Every figure points to a numbered fact, and a figure nobody could source is written MISSING. Most ideas were dropped, including a chatbot for parents that would have cost more than it saved.
+
+*Outcome.* Three recommendations the owner could read in ten minutes, each with a small first step, and he said yes to all three. Behind them: 201 sourced facts, 16 business cases, and paybacks of 13, 14 and 22 months.
+
+++++
+<figure class="lt-gallery" style="margin:28px 0;width:100%;max-width:none;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:8px;"><a class="image" href="ai-audit-recommendations.jpg" style="flex:1.914 1 0;aspect-ratio:1.914;min-width:0"><img src="ai-audit-recommendations.jpg" alt="Slide of the three recommendations and the team presenting it" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:6px"></a><a class="image" href="photo-ai-audit-demo.jpg" style="flex:0.75 1 0;aspect-ratio:0.75;min-width:0"><img src="photo-ai-audit-demo.jpg" alt="Slide of the three recommendations and the team presenting it" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:6px"></a></div>
+<figcaption style="font-size:14px;color:#6b6f76;text-align:center">Three pains, three small first steps: the slide, and the team presenting it.</figcaption>
+</figure>
+++++
+
+=== 7. The Ship Log, by Waffles & Croissants
+
+*Assignment.* Write a weekly "what shipped" newsletter that non-developers can trust.
+
+*Challenge.* An AI summary is only useful if its readers can trust every sentence.
+
+*Solution.* The tool reads what was merged and released on open-source projects such as Keycloak, Quarkus and Spring AI, and Claude sums it up in two or three plain sentences per project. Each sentence comes back with the IDs of the changes it describes, and the code checks them, and any version number, before an editor approves the digest. The editor can fix or delete a sentence but cannot add one, because it would have no source.
+
+*Outcome.* 3 projects tracked, 3 weekly digests published, and 5 demo videos made with Claude Code.
+
+++++
+<figure class="lt-gallery" style="margin:28px 0;width:100%;max-width:none;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:8px;"><a class="image" href="ship-log-flagged-sentence.jpg" style="flex:1.608 1 0;aspect-ratio:1.608;min-width:0"><img src="ship-log-flagged-sentence.jpg" alt="The Ship Log editor with a sentence flagged because its version number appears in no cited source" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:6px"></a><a class="video" href="video-shiplog.mp4" style="flex:1.778 1 0;aspect-ratio:1.778;min-width:0" aria-label="Play the video full size"><video src="video-shiplog.mp4" poster="video-shiplog-poster.jpg" muted loop playsinline preload="none" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:6px"></video></a></div>
+<figcaption style="font-size:14px;color:#6b6f76;text-align:center">The Ship Log flags a version number that none of the sentence&#x27;s sources contains. Next to it, the launch video.</figcaption>
+</figure>
+++++
+
+=== 8. Vaadin to React, by Gingerbread Pointers
+
+*Assignment.* Move an old app, QuickTickets, to modern technology without changing how it behaves.
+
+*Challenge.* Users depend on how the old app behaves, bugs included, and it has no tests to prove the new one matches.
+
+*Solution.* AI agents first read the old code in parallel and recorded every behaviour with the line it comes from. They found 26 bugs: one shows the minute where the month should be in every screening date, another says a report was saved as a draft, then that it was deleted. The team kept 23 of them on purpose, so the new app can be shown to behave the same, and a person decided, bug by bug. A hook stops the agents from touching the legacy code, each feature is tested against data captured from the old app and reviewed by an agent that did not write it, then by a teammate, and each step ends with a gate only a person can sign. The result is a Spring Boot 4 API with a React front end, without the old app's two paid licences.
+
+*Outcome.* 26 of 31 features matched the old app, 111 tests passed and 23 legacy bugs were kept on purpose. The independent reviewer agent still sent the third gate back for what the pace had skipped, such as automated builds and reviews before merging, and the team signed it with those gaps on record.
+
+.The rebuilt QuickTickets dashboard, in React.
+image::quicktickets-dashboard.jpg[The QuickTickets dashboard rebuilt in React with sales figures, charts and a top 10 table,width=520,loading=lazy,link=self,window=_blank]
+
+=== 9. Bias Bakery, by Yule Log Null
+
+*Assignment.* Explain AI bias to people who do not code.
+
+*Challenge.* Making the bias visible, where a real model would hide it.
+
+*Solution.* A browser game. You pick which cookies to show a robot apprentice called Crumb; Crumb learns a rule from your picks, rejects a perfectly good cookie, and the game shows which of your choices taught it that. Crumb is a few lines of counting anyone can follow, not a neural network, and the levels cannot be won: the point is to watch it happen. The game ends with real cases, such as the hiring tool Amazon abandoned in 2018.
+
+*Outcome.* A playable game with 3 levels of 40 cookies each and 3 real cases in the debrief.
+
+++++
+<figure class="lt-gallery" style="margin:28px 0;width:100%;max-width:none;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:8px;"><a class="image" href="bias-bakery.jpg" style="flex:1.778 1 0;aspect-ratio:1.778;min-width:0"><img src="bias-bakery.jpg" alt="Bias Bakery screen with the baker&#x27;s note and a grid of cookies to pick from" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:6px"></a><a class="video" href="video-bias.mp4" style="flex:1.778 1 0;aspect-ratio:1.778;min-width:0" aria-label="Play the video full size"><video src="video-bias.mp4" poster="video-bias-poster.jpg" muted loop playsinline preload="none" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:6px"></video></a></div>
+<figcaption style="font-size:14px;color:#6b6f76;text-align:center">Pick ten cookies for Crumb to learn from. Next to it, the launch video.</figcaption>
+</figure>
+++++
+
+=== 10. Spring Project Catalog, by Jingle Bugs
+
+*Assignment.* Build one app to run a hackathon: projects, teams, draw and vote.
+
+*Challenge.* Building it the way a real Spring project should be built, tested well enough to trust on the day, in one day.
+
+*Solution.* A project catalogue, team pages, a live random draw with one re-draw joker per team, and a vote by QR code, with one vote per person and none for your own team. It is a Spring Boot 4 app rendered on the server, with three themes, one of them an airport departure board.
+
+*Outcome.* A build that fails below 95% test coverage, 12 teams and projects ready to draw, and 3 themes.
+
+.A test draw in the Spring Project Catalog.
+image::project-catalog-draw.jpg[The random draw page of the Spring Project Catalog with a departure-board style results table,width=520,loading=lazy,link=self,window=_blank]
+
+=== 11. Spring Claims Pipeline, by Candy Cane Cache
+
+*Assignment.* Sort insurance claims automatically: pay, review or reject.
+
+*Challenge.* Bulk files come with bad rows, duplicates and failures, and no claim may be lost. The team also worked remotely, from France.
+
+*Solution.* Spring Batch imports the files and skips bad rows, RabbitMQ carries one message per claim, five business rules decide, and a dashboard shows each claim's outcome and the rule behind it. A claim that keeps failing is retried three times, then parked in a dead-letter queue with the reason attached. It is close to the work we do for insurers and mutual insurance companies.
+
+*Outcome.* A live demo fed by a claim generator, with 5 business rules, 3 attempts before the dead-letter queue and 4 sample files.
+
+.How a claim travels through the pipeline.
+image::claims-pipeline.jpg[Diagram of the claims pipeline from CSV files through Spring Batch, RabbitMQ and the rules to PostgreSQL,width=520,loading=lazy,link=self,window=_blank]
+
+=== 12. Code Graveyard, by Hot Chocolate Hotfix
+
+*Assignment.* Show which parts of a codebase nobody touches any more.
+
+*Challenge.* Pointing at dead code without blaming people, and scanning a long history fast enough for a live demo.
+
+*Solution.* Code Graveyard shows dormant files, abandoned branches and unused classes, with the busiest areas for contrast. Numbers are per folder, never per person, and every result is a candidate for someone to judge, since a file that never changes may simply be stable. It is written in Rust and drives git directly, with a partial clone that skips file contents.
+
+*Outcome.* On Play Framework, 10,422 commits scanned in about 12 seconds, and 820 of 2,746 files untouched for five years.
+
+++++
+<figure class="lt-gallery" style="margin:28px 0;width:100%;max-width:none;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:8px;"><a class="image" href="code-graveyard-radar.jpg" style="flex:1.0 1 0;aspect-ratio:1.0;min-width:0"><img src="code-graveyard-radar.jpg" alt="Code Graveyard radar" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:6px"></a><a class="image" href="photo-code-graveyard-demo.jpg" style="flex:0.75 1 0;aspect-ratio:0.75;min-width:0"><img src="photo-code-graveyard-demo.jpg" alt="Code Graveyard radar" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:6px"></a></div>
+<div style="display:flex;gap:8px;"><a class="video" href="video-graveyard.mp4" style="flex:1.778 1 0;aspect-ratio:1.778;min-width:0" aria-label="Play the video full size"><video src="video-graveyard.mp4" poster="video-graveyard-poster.jpg" muted loop playsinline preload="none" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:6px"></video></a><a class="image" href="photo-code-graveyard-cloud.jpg" style="flex:0.75 1 0;aspect-ratio:0.75;min-width:0"><img src="photo-code-graveyard-cloud.jpg" alt="Code Graveyard radar" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:6px"></a></div>
+<figcaption style="font-size:14px;color:#6b6f76;text-align:center">The radar on Play Framework, the team on stage, the explainer video, and the 3D view of which code uses which.</figcaption>
+</figure>
+++++
+
+== What the projects have in common
+
+Several teams built the human check into the product itself. The Ship Log will not publish a sentence without a source, Skills Finder lets Claude read a request but never rank people, the audit writes MISSING rather than guess a figure, and QuickTickets keeps every decision about a bug with a person.
+
+Three projects also add up to a modernisation from start to finish: the audit asks whether a change pays back before anything is built, Code Graveyard shows where to start, and QuickTickets migrates with proof that nothing changed by accident.
+
+== After Friday
+
+Some teams kept going. Code Graveyard now reads private repositories and exports a scan as a single HTML file, and QuickTickets has a deployment on Clever Cloud. The other projects will need an owner before they become internal tools: Skills Finder, Jargon Decoder and the onboarding game are the obvious candidates.
+
+++++
+<figure class="lt-gallery" style="margin:28px 0;width:100%;max-width:none;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:8px;"><a class="image" href="photo-party-crowd.jpg" style="flex:0.75 1 0;aspect-ratio:0.75;min-width:0"><img src="photo-party-crowd.jpg" alt="Colleagues at the Christmas party and the buffet table" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:6px"></a><a class="image" href="photo-party-buffet.jpg" style="flex:0.75 1 0;aspect-ratio:0.75;min-width:0"><img src="photo-party-buffet.jpg" alt="Colleagues at the Christmas party and the buffet table" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:6px"></a></div>
+<figcaption style="font-size:14px;color:#6b6f76;text-align:center">The Christmas party, right after the last demo.</figcaption>
+</figure>
+++++
+
+Thanks to every team, to the three jokers, and to the organisers who prepared twelve project cards and a guide.
+
+[.cta]
+****
+*Twelve teams, one day. Imagine what one team could do with the rest of your budget.*
+
+Got a legacy app that needs the same treatment? Tell us about it at https://lunatech.com[lunatech.com].
+****
+
+// Lightbox: clicking a picture or a video opens it full size over the page; without JavaScript the link opens the file.
+// Short videos play muted in a loop while they are on screen.
+++++
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vids = document.querySelectorAll('a.video video');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.play().catch(function () {}); } else { e.target.pause(); } });
+    }, { threshold: 0.4 });
+    vids.forEach(function (v) { io.observe(v); });
+  }
+  if (!window.HTMLDialogElement) return;
+  var d = document.createElement('dialog');
+  d.setAttribute('aria-label', 'Media viewer');
+  d.style.cssText = 'padding:0;border:0;background:transparent;max-width:96vw;max-height:94vh;overflow:visible';
+  document.body.appendChild(d);
+  var s = document.createElement('style');
+  s.textContent = 'dialog::backdrop{background:rgba(10,10,12,.88)}';
+  document.head.appendChild(s);
+  var M = 'display:block;max-width:96vw;max-height:94vh';
+  d.addEventListener('click', function (e) { if (e.target === d || e.target.tagName === 'IMG') d.close(); });
+  d.addEventListener('close', function () { d.innerHTML = ''; });
+  document.querySelectorAll('a.image[href], .imageblock a[href], a.video[href]').forEach(function (a) {
+    var href = a.getAttribute('href'), isVideo = /\.mp4$/i.test(href);
+    if (!isVideo && !/\.(jpe?g|png|webp)$/i.test(href)) return;
+    a.style.cursor = 'zoom-in';
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (isVideo) {
+        d.innerHTML = '<video controls autoplay playsinline style="' + M + '"></video>';
+        d.firstChild.src = a.href;
+      } else {
+        d.innerHTML = '<img style="' + M + ';cursor:zoom-out" alt="">';
+        d.firstChild.src = a.href;
+        var im = a.querySelector('img'); d.firstChild.alt = im ? im.alt : '';
+      }
+      d.showModal();
+    });
+  });
+})();
+</script>
+++++
