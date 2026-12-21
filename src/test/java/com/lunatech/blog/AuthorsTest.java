@@ -30,6 +30,15 @@ public class AuthorsTest {
     }
 
     @Test
+    void handlesSplitMultiAuthorValuesAndSkipFullNames() {
+        assertEquals(java.util.List.of("njlbenn", "eamelink", "thinkmorestupidless"),
+                authors.handles("njlbenn; eamelink; thinkmorestupidless"));
+        assertEquals(java.util.List.of("hilton"), authors.handles("hilton"));
+        assertEquals(java.util.List.of(), authors.handles("Michael Pentowski"));
+        assertEquals(java.util.List.of(), authors.handles(null));
+    }
+
+    @Test
     void missingAuthorStaysNull() {
         assertNull(authors.displayName(null));
         assertNull(authors.displayName("  "));

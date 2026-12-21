@@ -92,6 +92,20 @@ public class Authors {
                 .collect(Collectors.joining(", "));
     }
 
+    /**
+     * The GitHub handles in a post's author value, in order, for avatars.
+     * Parts with a space are full names, not handles, and are skipped.
+     */
+    public java.util.List<String> handles(String author) {
+        if (author == null) {
+            return java.util.List.of();
+        }
+        return Arrays.stream(author.split(";"))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty() && !s.contains(" "))
+                .toList();
+    }
+
     private String fetchName(String handle, String authorization) {
         try {
             String name = gitHub.user(handle, authorization).name();
