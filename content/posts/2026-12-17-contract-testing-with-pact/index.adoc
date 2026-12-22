@@ -1,0 +1,131 @@
+---
+title: "Don't Break the Shop: Contract Testing with Pact"
+author: "GlenODonovan"
+tags:
+- "testing"
+- "contract-testing"
+- "pact"
+- "microservices"
+---
+:lang: en
+
+Picture an online shop. One team builds the website: the product pages, the basket, the checkout. Another team builds the product catalogue, the service that knows every product's name, price and stock. Every time a customer opens a product page, the website asks the catalogue for that product and shows the answer.
+
+One morning the catalogue team tidies up their code and renames a field from `name` to `title`. Their tests pass, the review looks good, and they deploy. A minute later every product page in the shop is broken, because the website still asks for `name`.
+
+Nobody did anything wrong. Each team tested its own code, and each team's code worked. What nobody tested was the agreement between them. This post is about testing exactly that agreement, with a technique called contract testing and an open-source tool called Pact.
+
+
+== Why This Keeps Happening
+
+Modern software is rarely one big application. It is usually many smaller services, owned by different teams, talking to each other over the network. That gives teams freedom: each can work and release on its own schedule. But splitting an application into services doesn't make them independent. The website still depends on exactly what the catalogue sends back, and every connection like that is a promise that can break quietly.
+
+Dave Farley has a quick test for this: if every service in production has the same version number, the services are really being released together, whatever the architecture diagram says.
+
+There are three usual ways to catch a broken promise, and each has a catch:
+
+* *A shared test environment*, where every service is deployed together and tested from end to end, the way a customer would use the shop. It works, but it is slow, often flaky, and teams end up waiting for each other before they can release. +
+* *Hand-written fakes of other services* in your own tests. They are fast, but a fake is only your guess of how the other service behaves. When the real service changes, the fake doesn't, so your tests stay green while production breaks. +
+* *API documentation.* Useful, but it describes everything a service offers, not what each user actually relies on. From the documentation alone, the catalogue team can't tell whether renaming a field will break the website. +
+
+
+== Write Down What You Actually Use
+
+Contract testing turns the question around. Instead of the catalogue describing everything it offers, the website writes down what it needs: "when I ask for product p-1001, I expect a name, a price, a currency, and whether it is in stock." That list is the contract.
+
+Nobody has to maintain it as a separate document: the website team's own tests produce it. In those tests, Pact runs a stand-in catalogue that answers with exactly the fields the website says it needs, and the website's real code has to work with that answer. When the tests pass, Pact saves those requests and answers as the contract, so it always matches the code.
+
+The catalogue team then checks their real service against that contract, in their own build: Pact sends each request to the real catalogue and checks every answer. This takes seconds and needs no shared environment.
+
+image::how-it-fits-together.png["The website publishes its contract to the Pact Broker, the catalogue checks itself against it and reports the result, and the broker answers “can I deploy?”"]
+
+Because the side that uses the service writes the contract, this approach is called _consumer-driven_. The website is the consumer, and the catalogue is the provider. That doesn't make the website the boss: as the Pact FAQ puts it, these are consumer-driven contracts, not dictator-driven ones. The contract starts a conversation between the two teams rather than replacing one.
+
+In her JFokus talk, Holly Cummins compares this to testing a fire alarm. Setting your house on fire would prove the alarm works, at quite a cost. Pressing the test button is cheap, but it only proves that the button works. What you really want is the little puff of test smoke held up to the alarm: it proves the alarm reacts to smoke, without burning anything down. Contract tests are that puff of smoke. They are nearly as quick and cheap as unit tests, which check one piece of code on its own, yet they give you much of the confidence of end-to-end tests.
+
+
+== Keeping Contracts Useful
+
+Because the contract is shared, neither team can make a failure go away by changing only its own test: the other team's check keeps failing until both services really agree.
+
+A contract can also check values, not just field names: for example that the currency is `EUR`, if the website can only show prices in euros. Only check a value when your code really depends on it, though. A contract that pins down every value breaks on changes that would never have hurt you.
+
+
+== One Question Before Every Release
+
+The contracts and the result of every check are kept on a shared server, the Pact Broker. The broker also keeps track of which version of each service runs where, for example in a test environment and in production.
+
+That makes one simple question possible, asked automatically before every deploy: _can I deploy this version to production?_ The broker checks whether this version has passed its checks against the services running there, and answers yes or no. Pact's command for this is called `can-i-deploy`.
+
+
+== Four Everyday Changes
+
+Here is how that plays out for the changes teams make every week. Three of them start with the catalogue (the provider), and one with the website (the consumer).
+
+=== The Catalogue Adds a Field
+
+The catalogue adds a `description` to every product. The website doesn't read it, so the contract doesn't mention it, and the check passes. The broker says yes, and the catalogue ships without a meeting and without waiting for the website team.
+
+=== The Catalogue Renames a Field
+
+Now the rename from the start of this post. This time the catalogue's check fails, and it names the exact field the website is missing: `name`. The catalogue's build turns red, so the change is stopped before it ships. As Matt Fellows, one of Pact's maintainers, puts it: "the bug is always going to be found on your machine", not in production. And if someone tries to deploy anyway, the broker says no, because the website in production still reads `name`.
+
+image::broker-rename-blocked.png["The Pact Broker after the rename: the red catalogue version never reached production. In the demo, the website is called storefront."]
+
+The rename itself isn't the problem; doing it in one step is. The last example shows a safer way.
+
+=== The Website Needs a New Field
+
+The website wants to show product images, so its contract now asks for an `imageUrl`. The catalogue doesn't have one yet, so the broker won't let this version of the website deploy. The catalogue's own build still passes, though, thanks to a Pact setting called _pending_, which the demo turns on. With it, a request the catalogue has never passed before only blocks the website. Without it, the website's new request would turn the catalogue's build red, and the catalogue team couldn't ship anything else until they had built the new field.
+
+The catalogue team sees in the broker exactly what the website needs, adds the field and deploys. The very same website version then asks again and gets a yes. The provider ships first, then the consumer, and nobody had to agree on release dates.
+
+=== The Catalogue Renames a Field, Step by Step
+
+Contracts don't make a breaking change any less breaking, but they give you a safe way to make one, in three small releases: expand, migrate and contract.
+
+image::expand-migrate-contract.png["Expand, migrate, contract: the rename as three small releases"]
+
+The broker enforces the order. If the catalogue tries the last step while an older website in production still reads `name`, the answer is no, until that website has been updated too.
+
+
+== What Pact Doesn't Do
+
+Contract testing won't solve everything:
+
+* It only protects what is written down. A service without contract tests is invisible to it. +
+* It checks what services say to each other, for the examples you give it. It doesn't replace testing the logic inside each service, or performance and security, so keep your other tests and a few end-to-end checks. +
+* It needs to know its consumers. If you publish an API for people you'll never meet, nobody will send you contracts, and tools that start from an API description fit better. +
+* The broker is only as good as its information: every team's build has to share its contracts and check results, and record every deployment. +
+
+
+== Getting It Right
+
+Three things to watch when you adopt contract testing:
+
+* *Test your own code, not the stand-in.* It is tempting to write a test that asks the stand-in catalogue for a product and checks that the product comes back. That only proves the stand-in returns what you told it to. Test what _your_ code does with the answer. +
+* *Start early.* Added at the end of a project, contract tests sit next to a pile of existing fakes and add little. Started early, they replace a lot of that work. +
+* *Fix the relationship first.* Contract tests need two teams that talk to each other. Between teams that don't, they become a weapon rather than a safety net. +
+
+
+== Try It Yourself
+
+You can run everything in this post on your own machine. The https://github.com/lunatech-labs/lunatech-contracts-with-pact[demo repository] has a small website service, a small catalogue service and a Pact Broker, and walks through all four changes above, step by step. It uses HTTP, but Pact works the same way for messages, such as Kafka events. You need Docker, Java 17 or newer and sbt, and then a single command:
+
+[source,bash]
+----
+make demo
+----
+
+Keep the broker open at http://localhost:9292 next to your terminal, and watch every step appear there.
+
+Want to go further?
+
+* Holly Cummins' talk https://www.youtube.com/watch?v=Eu4V4PkZly0[Tame Microservices with Contract Testing]. +
+* Our https://blog.lunatech.com/posts/2024-03-13-jfokus-2024/[JFokus 2024 recap], with a short write-up of that talk. +
+* Our https://blog.lunatech.com/posts/2023-05-24-api-automation-testing-tools-comparison/[comparison of API testing tools], showing where Pact sits among other testing tools. +
+
+
+== Conclusion: Test the Promise, Not Just the Code
+
+Each team testing its own code was never the problem; the gap was the promise between them. Contract testing puts that promise in writing and checks it before every release, so the shop stays up and the teams stay free to ship on their own schedule.
