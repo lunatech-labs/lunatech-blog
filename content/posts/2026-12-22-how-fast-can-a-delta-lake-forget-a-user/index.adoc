@@ -1,0 +1,161 @@
+---
+title: "How Fast Can a Delta Lake Forget a User?"
+author: "JotaCruz20"
+tags:
+- "delta-lake"
+- "spark"
+- "gdpr"
+- "scala"
+- "benchmark"
+---
+:lang: en
+
+== TL;DR
+
+* Deleting one user from a Delta Lake table rewrites every file that holds their rows, and the old files stay readable through time travel until `VACUUM` removes them.
+* If you delete one user at a time, clustering the table by user helps: the delete touched 1 file instead of 77.
+* If you delete users in batches, clustering stops helping. Deletion vectors were more than 12 times faster than a plain table for 1000 users.
+* Deletion vectors alone leave the erased rows on disk, even after `VACUUM`. Run `REORG TABLE ... APPLY (PURGE)` before the `VACUUM`.
+* Partitioning by date made batch deletes slower.
+* Our first benchmark erased users with consecutive ids and made clustering look much better than it is. Test with data and requests that look like yours.
+
+Under the GDPR, any user can ask a company to erase their personal data, and the company has one month to do it. In a normal database that is one `DELETE`. In a data lake with a year of events from every user, it takes more thought.
+
+On a recent project we were asked to look into how to handle this on Delta Lake tables: if user events live there, which table design makes the deletes fast, and when is the data really gone? We never got to implement anything. We investigated the options and built a benchmark to compare them. Our first result turned out to be wrong, and I want to share how, in case it saves someone else the trouble.
+
+You can find the companion code https://github.com/lunatech-labs/lunatech-delta-deletion[here]. It runs on a laptop with Docker, no cloud account needed.
+
+== Why deleting is hard in a data lake
+
+Delta Lake stores a table as a set of large Parquet files, and it never changes a file once it is written. To delete one user, Delta Lake has to find every file with a row of that user, write a new copy of each of those files without the user's rows, and record in its transaction log that the old files are no longer part of the table. If the user's events are spread over a hundred files, deleting that one user rewrites a hundred files.
+
+There is a second catch. Delta Lake keeps the old files so you can query the table as it was yesterday (time travel). So right after the `DELETE`, the user's data is still on disk and anyone with access to the table can read it back. It is only gone after `VACUUM` removes the old files.
+
+That gives two questions: how much of the table does a delete rewrite, and how long before the data can no longer be recovered?
+
+== The table designs
+
+Delta Lake has several ways to lay out a table, and some of them are meant to make deletes cheaper. We picked seven to compare:
+
+[cols="1,3", options="header"]
+|===
+| Design | Idea
+| Plain table | No special layout. This is the baseline.
+| Partitioned by date | One folder per day of events.
+| Z-order by user | A maintenance job sorts the data so each user's rows end up in few files.
+| Liquid clustering by user | The newer version of the same idea, managed by Delta Lake itself.
+| Deletion vectors | A delete only marks the deleted rows in a small side file, the data files stay as they are.
+| Deletion vectors with purge | The same, plus a `REORG TABLE ... APPLY (PURGE)` that later rewrites the marked files.
+| Liquid clustering with deletion vectors | The combination some managed platforms give new tables by default.
+|===
+
+The data is generated: 20 million app events for 200,000 users, with a fixed seed so every run builds the same table. The files are only about 4 MB, so the plain table has 168 of them. That is much smaller than production files, but a laptop-sized table with production-sized files would have only a handful of files and every delete would touch all of them.
+
+== Our first benchmark was wrong
+
+The first version erased a batch of users, timed the delete and compared the designs. Z-order and liquid clustering won by a lot, with deletes around six times faster than on the plain table. That looked like a clear answer.
+
+Then we looked at which users we had actually erased. They had consecutive ids. A table clustered by user stores consecutive ids in the same files, so without meaning to we had picked exactly the users that clustering handles best.
+
+Erasure requests come from whoever asks, so we changed the benchmark to spread the ids over the whole range:
+
+[source,scala]
+----
+// before: users 0, 1, 2, ... n-1
+(0 until n).map(i => userId(i))
+
+// after: spread evenly over all users
+(0 until n).map(i => userId(i * (users / n)))
+----
+
+With that one change, the advantage of clustering for a batch of 1000 users was gone. The delete touched almost every file again, like on the plain table.
+
+If your test data happens to suit one design, that design will win. The data has to look like production, and so do the deletes.
+
+== Results
+
+We tested two batch sizes. One is a single user, deleted as soon as the request comes in. The other collects requests and deletes 1000 users at once, which is 0.5% of all users.
+
+Every delete ran three times and we report the median. All numbers come from one run in Docker on this machine:
+
+[cols="1,2", options="header"]
+|===
+| | Test machine
+| Laptop | MacBook Pro (Mac15,6), Apple M3 Pro, 12 cores (6 performance, 6 efficiency), 36 GB memory, SSD, macOS 27.0.1
+| Container | Podman 5.8.2 virtual machine with 6 CPUs and 10 GB memory, Java heap of 8 GB
+| Software | Java 21, Apache Spark 4.3.0, Delta Lake 4.5.0
+|===
+
+The benchmark only got half of the laptop's cores, so absolute times will differ on your machine. Look at the ratios against the plain table:
+
+[cols="2,1,1,1", options="header"]
+|===
+| Design | Delete 1 user, compared to plain | Delete 1000 users, compared to plain | Data recoverable after VACUUM
+| Plain table | 1.0x | 1.0x | No
+| Partitioned by date | 4.5x faster | 0.6x (slower) | No
+| Z-order by user | 6.6x faster | 0.8x (slower) | No
+| Liquid clustering by user | 7.7x faster | 1.0x | No
+| Deletion vectors | 7.8x faster | 12.7x faster | Yes
+| Deletion vectors with purge | 8.7x faster | 12.3x faster | No
+| Liquid clustering with deletion vectors | 9.9x faster | 13.0x faster | Yes
+|===
+
+The full report is in the repository under https://github.com/lunatech-labs/lunatech-delta-deletion/blob/main/results/full/report.md[results/full/report.md]. It also has the number of files every delete touched, the vacuum and purge times and the read speed. Some of the differences are small. For one user, the fastest and slowest runs of several designs overlap, so do not read much into 1.4 s against 1.3 s.
+
+=== Clustering helps one user, not a batch
+
+For a single user, clustering does what it says. On the plain table the delete rewrote 77 of the 168 files. On the Z-ordered table it rewrote 1.
+
+With 1000 random users, almost every file holds rows of some of them, and no layout can change that. The clustered tables were no faster than the plain one. If you batch your requests, the clustering job does nothing for your deletes. It still helps lookups by user: with liquid clustering they were 3.2 times faster than on the plain table.
+
+=== Deletion vectors are fast, but the data is still there
+
+Deletion vectors were the fastest at both batch sizes, more than 12 times faster than the plain table for 1000 users. That makes sense, because they rewrite no data and only write down which rows to hide.
+
+The catch shows up after the delete and a `VACUUM`. The erased rows of all 1000 users were still on disk, in the original files. We checked by reading the table version from before the delete:
+
+[source,scala]
+----
+spark.read.format("delta")
+  .option("versionAsOf", versionBeforeDelete)
+  .load(path)
+  .where(col("userId").isin(erasedIds: _*))
+  .count()
+----
+
+It returned all 99,623 rows. Queries on the current table saw them as deleted, but for the GDPR they were still there.
+
+To fix it, run `REORG TABLE ... APPLY (PURGE)` after the delete. It rewrites the files that contain deleted rows, and the next `VACUUM` removes the old ones. In our run the purge took 22.0 seconds for the whole table. If you batch requests you pay that once per batch.
+
+=== Partitioning by date
+
+For one user, partitioning by date did help: 4.5 times faster than the plain table. For 1000 users it was slower. A user has events on many different days, so their rows end up in many partitions. Our partitioned table had 2920 files where the plain table had 168, and deleting 1000 users rewrote all of them. Lookups by user were also about three times slower than on the plain table.
+
+== What we would recommend
+
+It depends on how your team handles the requests:
+
+* If you delete users one at a time, cluster the table by user. Z-order and liquid clustering were close for deletes. Liquid clustering had faster lookups (121 ms against 194 ms) and a shorter maintenance job (36.1 s against 46.7 s).
+* If you delete in batches, use deletion vectors, and run a purge and a `VACUUM` after each batch.
+* Either way, the erasure is only finished after `VACUUM`. Make it part of the process, and check that an old version of the table cannot return the data anymore.
+* Partitioning by date is not worth it for deletes.
+
+== Try it yourself
+
+The benchmark only uses open source software, Apache Spark 4 and Delta Lake 4:
+
+[source,bash]
+----
+git clone https://github.com/lunatech-labs/lunatech-delta-deletion.git
+cd lunatech-delta-deletion
+docker compose up --build
+cat results/small/report.md
+----
+
+The default run uses 1 million events and takes a few minutes. While it runs you can open the Spark UI at `http://localhost:4040`, where every job is named after its design and step, for example `zorder: delete 1 users`. The number of users, the batch sizes and the designs can be changed with an argument, and the README explains how.
+
+== Final thoughts
+
+If your tables look different from ours, run the benchmark with your own sizes before you pick a design. We only found our wrong first result because we went back and checked which users we were deleting.
+
+If you have questions or ideas for other designs to test, feel free to open an issue on the repository.
