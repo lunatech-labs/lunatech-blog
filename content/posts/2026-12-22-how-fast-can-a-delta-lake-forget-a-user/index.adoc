@@ -100,6 +100,10 @@ The benchmark only got half of the laptop's cores, so absolute times will differ
 | Liquid clustering with deletion vectors | 9.9x faster | 13.0x faster | Yes
 |===
 
+The same deletes in seconds:
+
+image::delete-times.png["Median delete time per table design, for 1 user and for 1000 users",role=text-center]
+
 The full report is in the repository under https://github.com/lunatech-labs/lunatech-delta-deletion/blob/main/results/full/report.md[results/full/report.md]. It also has the number of files every delete touched, the vacuum and purge times and the read speed. Some of the differences are small. For one user, the fastest and slowest runs of several designs overlap, so do not read much into 1.4 s against 1.3 s.
 
 === Clustering helps one user, not a batch
@@ -107,6 +111,8 @@ The full report is in the repository under https://github.com/lunatech-labs/luna
 For a single user, clustering does what it says. On the plain table the delete rewrote 77 of the 168 files. On the Z-ordered table it rewrote 1.
 
 With 1000 random users, almost every file holds rows of some of them, and no layout can change that. The clustered tables were no faster than the plain one. If you batch your requests, the clustering job does nothing for your deletes. It still helps lookups by user: with liquid clustering they were 3.2 times faster than on the plain table.
+
+image::lookup-times.png["Average time to count the events of one user, per table design",role=text-center]
 
 === Deletion vectors are fast, but the data is still there
 
