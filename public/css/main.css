@@ -28,6 +28,7 @@
 /* ---------- Reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
+dialog { margin: auto; } /* the reset above removes the browser's margin:auto that centres modal dialogs (post lightboxes) */
 html, body { height: 100%; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
